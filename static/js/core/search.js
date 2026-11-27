@@ -1,9 +1,9 @@
-import { searchClient } from 'https://cdn.jsdelivr.net/npm/@algolia/client-search@5.56.0/+esm';
+import { algoliasearch } from 'https://cdn.jsdelivr.net/npm/algoliasearch@5.65.0/+esm';
 
 const config = await fetch('/config').then((response) => response.json());
 const input = document.getElementById('search-input');
 const ul = document.getElementById('results');
-const client = searchClient(config.APPLICATION_ID, config.SEARCH_API_KEY);
+const client = algoliasearch(config.APPLICATION_ID, config.SEARCH_API_KEY);
 
 input.addEventListener('input', handleResults);
 

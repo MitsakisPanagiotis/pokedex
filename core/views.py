@@ -9,7 +9,7 @@ from .models import Ability, Area, Encounter, Move, Pokemon, PokemonAbility, Pok
 
 
 class HomeView(View):
-    template_name = "index.html"
+    template_name = "pages/index.html"
 
     def get(self, request):
         return render(request, self.template_name)
@@ -18,7 +18,7 @@ class HomeView(View):
 class PokemonListView(generic.list.ListView):
     context_object_name = "pokemon_list"
     model = Pokemon
-    template_name = "pokemon_list.html"
+    template_name = "pages/pokemon_list.html"
 
     def get_context_data(self, **kwargs):
         return super().get_context_data(**kwargs)
@@ -26,7 +26,7 @@ class PokemonListView(generic.list.ListView):
 
 class PokemonDetailsView(generic.detail.DetailView):
     model = Pokemon
-    template_name = "pokemon_details.html"
+    template_name = "pages/pokemon_details.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -39,7 +39,7 @@ class PokemonDetailsView(generic.detail.DetailView):
 
 class AbilityDetailsView(generic.detail.DetailView):
     model = Ability
-    template_name = "ability_details.html"
+    template_name = "pages/ability_details.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -52,7 +52,7 @@ class AbilityDetailsView(generic.detail.DetailView):
 
 class MoveDetailsView(generic.detail.DetailView):
     model = Move
-    template_name = "move_details.html"
+    template_name = "pages/move_details.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -63,7 +63,7 @@ class MoveDetailsView(generic.detail.DetailView):
 
 class AreaDetailsView(generic.detail.DetailView):
     model = Area
-    template_name = "area_details.html"
+    template_name = "pages/area_details.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -73,10 +73,10 @@ class AreaDetailsView(generic.detail.DetailView):
 
 
 class AboutView(View):
-    template_name = "about.html"
+    template_name = "pages/about.html"
 
     def get(self, request):
-        upper_bound = len(Pokemon.objects.all())
+        upper_bound = Pokemon.objects.count()
         return render(
             request,
             self.template_name,

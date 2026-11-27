@@ -1,7 +1,8 @@
-algoliasearch==4.47.0
-django>=6.1.1,<7.0
-mysqlclient==2.2.8
-pillow==12.3.0
-python-dotenv==1.2.3
+algoliasearch==4.53.0
+Django>=6.1.3,<7.0
+djlint>=1.54.2
+mysqlclient==2.3.2
+pillow==13.0.0
+python-dotenv==1.2.4
 requests==2.34.2
-ruff>=0.16.7
+ruff>=0.17.6

@@ -1,13 +1,9 @@
 {
-	"allowScripts": {
-		"djlint": true
-	},
 	"devDependencies": {
-		"djlint": "^1.46.1",
 		"htmlhint": "^1.9.2",
-		"prettier": "^3.9.6",
+		"prettier": "^3.10.1",
 		"prettier-plugin-css-order": "^2.2.0",
-		"prettier-plugin-toml": "^2.0.6"
+		"prettier-plugin-toml": "^4.1.0"
 	},
 	"scripts": {
 		"djlint": "djlint templates/**/* --reformat",

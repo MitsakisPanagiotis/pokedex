@@ -24,38 +24,38 @@
         <link rel="stylesheet" href="{% static 'css/core/main.css' %}" />
         <link rel="stylesheet" href="{% static 'css/core/footer.css' %}" />
         <link rel="stylesheet" href="{% static 'css/core/nav-bar.css' %}" />
-        {% if request.resolver_match.url_name == 'pokemon_list' %}
+        {% if request.resolver_match.url_name == "pokemon_list" %}
             <link rel="stylesheet" href="{% static 'css/core/list.css' %}" />
         {% endif %}
-        {% if request.resolver_match.url_name == 'pokemon_details' %}
+        {% if request.resolver_match.url_name == "pokemon_details" %}
             <link rel="stylesheet" href="{% static 'css/core/pokemon_details.css' %}" />
         {% endif %}
-        {% if request.resolver_match.url_name == 'ability_details' %}
+        {% if request.resolver_match.url_name == "ability_details" %}
             <link rel="stylesheet" href="{% static 'css/core/ability_details.css' %}" />
         {% endif %}
-        {% if request.resolver_match.url_name == 'move_details' %}
+        {% if request.resolver_match.url_name == "move_details" %}
             <link rel="stylesheet" href="{% static 'css/core/move_details.css' %}" />
         {% endif %}
-        {% if request.resolver_match.url_name == 'area_details' %}
+        {% if request.resolver_match.url_name == "area_details" %}
             <link rel="stylesheet" href="{% static 'css/core/area_details.css' %}" />
         {% endif %}
-        {% if request.resolver_match.url_name == 'about' %}
+        {% if request.resolver_match.url_name == "about" %}
             <link rel="stylesheet" href="{% static 'css/core/about.css' %}" />
         {% endif %}
     </head>
     <body>
-        {% include './components/nav-bar.html' %}
+        {% include "./components/nav-bar.html" %}
         {% block content %}
         {% endblock content %}
-        {% include './components/footer.html' %}
+        {% include "./components/footer.html" %}
     </body>
-    {% if request.resolver_match.url_name == 'home' %}
+    {% if request.resolver_match.url_name == "home" %}
         <script src="{% static 'js/core/search.js' %}" type="module"></script>
     {% endif %}
-    {% if request.resolver_match.url_name == 'pokemon_details' %}
+    {% if request.resolver_match.url_name == "pokemon_details" %}
         <script src="{% static 'js/core/details.js' %}"></script>
     {% endif %}
-    {% if request.resolver_match.url_name == 'pokemon_list' %}
+    {% if request.resolver_match.url_name == "pokemon_list" %}
         <script src="{% static 'js/core/filters.js' %}"></script>
     {% endif %}
 </html>

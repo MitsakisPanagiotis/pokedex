@@ -8,6 +8,7 @@
 	"scripts": {
 		"djlint": "djlint templates/**/* --reformat",
 		"djlint:linter": "djlint templates/**/*",
+		"format:all": "npm run ruff && npm run prettier && npm run djlint",
 		"htmlhint": "npx htmlhint \"**/*.html\"",
 		"linter": "ruff check --fix",
 		"prettier": "npx prettier . -w",

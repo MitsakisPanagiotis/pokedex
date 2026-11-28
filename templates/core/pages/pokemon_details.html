@@ -10,7 +10,10 @@
             <img id="artwork-img"
                  src="{{ MEDIA_URL }}{{ pokemon.artwork }}"
                  alt="{{ pokemon.name }}.png" />
-            <h1>No. {{ pokemon.id }} {{ pokemon.name }}</h1>
+            <div class="headers">
+                <h1>No. {{ pokemon.id }}</h1>
+                <h1>{{ pokemon.name }}</h1>
+            </div>
             <!-- htmlhint-disable attr-value-no-duplication -->
             <div class="type-container">
                 <span class="type

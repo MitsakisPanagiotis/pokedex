@@ -20,9 +20,6 @@ class PokemonListView(generic.list.ListView):
     model = Pokemon
     template_name = "pages/pokemon_list.html"
 
-    def get_context_data(self, **kwargs):
-        return super().get_context_data(**kwargs)
-
 
 class PokemonDetailsView(generic.detail.DetailView):
     model = Pokemon
@@ -31,10 +28,11 @@ class PokemonDetailsView(generic.detail.DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         pokemon = context["pokemon"]
-        context["abilities"] = PokemonAbility.objects.select_related("ability").filter(
-            pokemon=pokemon
-        )
+        context["abilities"] = self.object.pokemonability_set.all()
         return context
+
+    def get_queryset(self):
+        return Pokemon.objects.prefetch_related("pokemonability_set__ability")
 
 
 class AbilityDetailsView(generic.detail.DetailView):
@@ -44,10 +42,11 @@ class AbilityDetailsView(generic.detail.DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         ability = context["ability"]
-        context["pokemon"] = PokemonAbility.objects.select_related("pokemon").filter(
-            ability=ability
-        )
+        context["pokemon"] = self.object.pokemon_set.all()
         return context
+
+    def get_queryset(self):
+        return Ability.objects.prefetch_related("pokemon_set")
 
 
 class MoveDetailsView(generic.detail.DetailView):
@@ -57,8 +56,11 @@ class MoveDetailsView(generic.detail.DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         move = context["move"]
-        context["pokemon"] = PokemonMove.objects.select_related("pokemon").filter(move=move)
+        context["pokemon"] = self.object.pokemon_set.all()
         return context
+
+    def get_queryset(self):
+        return Move.objects.prefetch_related("pokemon_set")
 
 
 class AreaDetailsView(generic.detail.DetailView):
@@ -68,8 +70,11 @@ class AreaDetailsView(generic.detail.DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         area = context["area"]
-        context["pokemon"] = Encounter.objects.select_related("pokemon").filter(area=area)
+        context["pokemon"] = self.object.pokemon_set.all()
         return context
+
+    def get_queryset(self):
+        return Area.objects.prefetch_related("pokemon_set")
 
 
 class AboutView(View):

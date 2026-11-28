@@ -27,7 +27,7 @@ body {
 	width: 300px;
 }
 
-.hero > h1 {
+.headers {
 	grid-area: header;
 	height: fit-content;
 }

@@ -11,7 +11,7 @@
             <ul>
                 {% for p in pokemon %}
                     <li>
-                        <a href="{% url 'pokemon_details' p.pokemon.slug %}">{{ p.pokemon.name }}</a>
+                        <a href="{% url 'pokemon_details' p.slug %}">{{ p.name }}</a>
                     </li>
                 {% endfor %}
             </ul>

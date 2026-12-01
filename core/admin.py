@@ -1,19 +1,19 @@
 from django.contrib import admin
 
 from .models import (
-    Ability,
-    Area,
-    DamageClass,
-    Effect,
-    Encounter,
-    Generation,
-    Location,
-    Move,
-    Pokemon,
-    PokemonAbility,
-    PokemonMove,
-    Region,
-    Type,
+	Ability,
+	Area,
+	DamageClass,
+	Effect,
+	Encounter,
+	Generation,
+	Location,
+	Move,
+	Pokemon,
+	PokemonAbility,
+	PokemonMove,
+	Region,
+	Type,
 )
 
 admin.site.register(Ability)

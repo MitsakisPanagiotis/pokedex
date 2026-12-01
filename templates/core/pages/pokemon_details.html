@@ -176,33 +176,45 @@
             <p>Generation: {{ pokemon.generation }}</p>
             <p id="height">Height: {{ pokemon.height }}m</p>
             <p id="weight">Weight: {{ pokemon.weight }}kg</p>
-            <p>Mythical: {% if pokemon.mythical %}Yes{% else %}No{% endif %}</p>
-            <p>Legendary: {% if pokemon.legendary %}Yes{% else %}No{% endif %}</p>
+            <p>Mythical: {% if pokemon.is_mythical %}Yes{% else %}No{% endif %}</p>
+            <p>Legendary: {% if pokemon.is_legendary %}Yes{% else %}No{% endif %}</p>
             <p>{{ pokemon.description }}</p>
         </section>
         <section class="battle">
-            <div id="stats">
+            <div>
                 <h2>Stats</h2>
-                <ul>
-                    <li>
-                        <span class="hp stats-text">HP</span> <span class="hp stats-number">{{ pokemon.hp }}</span>
-                    </li>
-                    <li>
-                        <span class="attack stats-text">ATTACK</span> <span class="attack stats-number">{{ pokemon.attack }}</span>
-                    </li>
-                    <li>
-                        <span class="defense stats-text">DEFENSE</span> <span class="defense stats-number">{{ pokemon.defense }}</span>
-                    </li>
-                    <li>
-                        <span class="sp-attack stats-text">SPECIAL ATTACK</span> <span class="sp-attack stats-number">{{ pokemon.special_attack }}</span>
-                    </li>
-                    <li>
-                        <span class="sp-defense stats-text">SPECIAL DEFENSE</span> <span class="sp-defense stats-number">{{ pokemon.special_defense }}</span>
-                    </li>
-                    <li>
-                        <span class="speed stats-text">SPEED</span> <span class="speed stats-number">{{ pokemon.speed }}</span>
-                    </li>
-                </ul>
+                <div class="stats">
+                    <div class="stats-text">Hp</div>
+                    <div class="stats-value" id="hp">{{ pokemon.hp }}</div>
+                    <div class="bar">
+                        <div class="fill hp"></div>
+                    </div>
+                    <div class="stats-text">Attack</div>
+                    <div class="stats-value" id="attack">{{ pokemon.attack }}</div>
+                    <div class="bar">
+                        <div class="fill attack"></div>
+                    </div>
+                    <div class="stats-text">Defense</div>
+                    <div class="stats-value" id="defense">{{ pokemon.defense }}</div>
+                    <div class="bar">
+                        <div class="fill defense"></div>
+                    </div>
+                    <div class="stats-text">Sp. Attack</div>
+                    <div class="stats-value" id="sp-attack">{{ pokemon.special_attack }}</div>
+                    <div class="bar">
+                        <div class="fill sp-attack"></div>
+                    </div>
+                    <div class="stats-text">Sp. Defense</div>
+                    <div class="stats-value" id="sp-defense">{{ pokemon.special_defense }}</div>
+                    <div class="bar">
+                        <div class="fill sp-defense"></div>
+                    </div>
+                    <div class="stats-text">Speed</div>
+                    <div class="stats-value" id="speed">{{ pokemon.speed }}</div>
+                    <div class="bar">
+                        <div class="fill speed"></div>
+                    </div>
+                </div>
             </div>
             <div id="abilities">
                 <h2>Abilities</h2>

@@ -45,7 +45,7 @@ body {
 	flex-direction: row;
 	align-items: center;
 	justify-content: center;
-	width: 57px;
+	width: 75px;
 	padding-right: 20px;
 	padding-left: 15px;
 	border-radius: 12px;
@@ -87,43 +87,61 @@ body {
 	list-style-type: none;
 }
 
+.stats {
+	display: grid;
+	grid-template-rows: repeat(6, auto);
+	grid-template-columns: 100px 50px 1fr;
+	column-gap: 5px;
+	row-gap: 8px;
+	align-items: center;
+}
+
 .hp {
-	color: var(--hp);
+	background-color: var(--hp);
 }
 
 .attack {
-	color: var(--attack);
+	background-color: var(--attack);
 }
 
 .defense {
-	color: var(--defense);
+	background-color: var(--defense);
 }
 
 .sp-attack {
-	color: var(--special-attack);
+	background-color: var(--special-attack);
 }
 
 .sp-defense {
-	color: var(--special-defense);
+	background-color: var(--special-defense);
 }
 
 .speed {
-	color: var(--speed);
+	background-color: var(--speed);
 }
 
 .stats-text {
-	font-weight: 500;
-	font-size: var(--font-size);
-}
-
-.stats-text::after {
-	content: ':';
 	color: var(--dark);
-}
-
-.stats-number {
 	font-weight: 500;
 	font-size: var(--font-size);
+}
+
+.stats-value {
+	font-weight: 500;
+	font-size: var(--font-size);
+	text-align: end;
+}
+
+.bar {
+	width: auto;
+	height: 10px;
+	border: 1px solid var(--dark);
+	border-radius: 12px;
+}
+
+.fill {
+	height: inherit;
+	border-radius: inherit;
 }
 
 #moves ul {

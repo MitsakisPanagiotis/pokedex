@@ -1,5 +1,5 @@
-BASE_URL: str = "https://pokeapi.co/api/v2/pokemon?limit="
-ENDPOINTS: dict[str, str] = {
+BASE_URL = "https://pokeapi.co/api/v2/pokemon?limit="
+ENDPOINTS = {
     "generation_i": f"{BASE_URL}151",
     "generation_ii": f"{BASE_URL}100&offset=151",
     "generation_iii": f"{BASE_URL}135&offset=251",

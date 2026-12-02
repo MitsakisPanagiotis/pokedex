@@ -13,7 +13,7 @@ class DamageClass(models.Model):
 	class Meta:
 		db_table = "damage_class"
 
-	def __str__(self) -> str:
+	def __str__(self):
 		return f"{self.name}"
 
 
@@ -24,7 +24,7 @@ class Generation(models.Model):
 	created_at = models.DateTimeField(auto_now_add=True)
 	updated_at = models.DateTimeField(auto_now=True)
 
-	def __str__(self) -> str:
+	def __str__(self):
 		return f"{self.name}"
 
 
@@ -38,7 +38,7 @@ class Ability(models.Model):
 	created_at = models.DateTimeField(auto_now_add=True)
 	updated_at = models.DateTimeField(auto_now=True)
 
-	def __str__(self) -> str:
+	def __str__(self):
 		return f"{self.name}"
 
 
@@ -49,7 +49,7 @@ class Effect(models.Model):
 	created_at = models.DateTimeField(auto_now_add=True)
 	updated_at = models.DateTimeField(auto_now=True)
 
-	def __str__(self) -> str:
+	def __str__(self):
 		return f"{self.name}"
 
 
@@ -61,7 +61,7 @@ class Region(models.Model):
 	created_at = models.DateTimeField(auto_now_add=True)
 	updated_at = models.DateTimeField(auto_now=True)
 
-	def __str__(self) -> str:
+	def __str__(self):
 		return f"{self.name}"
 
 
@@ -73,7 +73,7 @@ class Location(models.Model):
 	created_at = models.DateTimeField(auto_now_add=True)
 	updated_at = models.DateTimeField(auto_now=True)
 
-	def __str__(self) -> str:
+	def __str__(self):
 		return f"{self.name}"
 
 
@@ -85,7 +85,7 @@ class Area(models.Model):
 	created_at = models.DateTimeField(auto_now_add=True)
 	updated_at = models.DateTimeField(auto_now=True)
 
-	def __str__(self) -> str:
+	def __str__(self):
 		return f"{self.name}"
 
 
@@ -96,7 +96,7 @@ class Type(models.Model):
 	created_at = models.DateTimeField(auto_now_add=True)
 	updated_at = models.DateTimeField(auto_now=True)
 
-	def __str__(self) -> str:
+	def __str__(self):
 		return f"{self.name}"
 
 
@@ -116,7 +116,7 @@ class Move(models.Model):
 	created_at = models.DateTimeField(auto_now_add=True)
 	updated_at = models.DateTimeField(auto_now=True)
 
-	def __str__(self) -> str:
+	def __str__(self):
 		return f"{self.name}"
 
 
@@ -166,10 +166,10 @@ class Pokemon(models.Model):
 	created_at = models.DateTimeField(auto_now_add=True)
 	updated_at = models.DateTimeField(auto_now=True)
 
-	def __str__(self) -> str:
+	def __str__(self):
 		return f"{self.name}"
 
-	def clean(self) -> None:
+	def clean(self):
 		if self.is_legendary and self.is_mythical:
 			raise ValidationError("A Pokémon cannot be both legendary and mythical.")
 
@@ -180,7 +180,7 @@ class Encounter(models.Model):
 	created_at = models.DateTimeField(auto_now_add=True)
 	updated_at = models.DateTimeField(auto_now=True)
 
-	def __str__(self) -> str:
+	def __str__(self):
 		return f"{self.pokemon_id}: {self.area_id}"
 
 
@@ -194,7 +194,7 @@ class PokemonAbility(models.Model):
 	class Meta:
 		db_table = "pokemon_abilities"
 
-	def __str__(self) -> str:
+	def __str__(self):
 		return f"Pokemon {self.pokemon_id}: {self.ability_id}"
 
 
@@ -207,5 +207,5 @@ class PokemonMove(models.Model):
 	class Meta:
 		db_table = "pokemon_moves"
 
-	def __str__(self) -> str:
+	def __str__(self):
 		return f"Pokemon {self.pokemon_id}: {self.move_id}"

@@ -14,7 +14,7 @@ class DamageClass(models.Model):
 		db_table = "damage_class"
 
 	def __str__(self):
-		return f"{self.name}"
+		return self.name
 
 
 class Generation(models.Model):
@@ -25,7 +25,7 @@ class Generation(models.Model):
 	updated_at = models.DateTimeField(auto_now=True)
 
 	def __str__(self):
-		return f"{self.name}"
+		return self.name
 
 
 class Ability(models.Model):
@@ -39,7 +39,7 @@ class Ability(models.Model):
 	updated_at = models.DateTimeField(auto_now=True)
 
 	def __str__(self):
-		return f"{self.name}"
+		return self.name
 
 
 class Effect(models.Model):
@@ -50,7 +50,7 @@ class Effect(models.Model):
 	updated_at = models.DateTimeField(auto_now=True)
 
 	def __str__(self):
-		return f"{self.name}"
+		return self.name
 
 
 class Region(models.Model):
@@ -62,7 +62,7 @@ class Region(models.Model):
 	updated_at = models.DateTimeField(auto_now=True)
 
 	def __str__(self):
-		return f"{self.name}"
+		return self.name
 
 
 class Location(models.Model):
@@ -74,7 +74,7 @@ class Location(models.Model):
 	updated_at = models.DateTimeField(auto_now=True)
 
 	def __str__(self):
-		return f"{self.name}"
+		return self.name
 
 
 class Area(models.Model):
@@ -86,7 +86,7 @@ class Area(models.Model):
 	updated_at = models.DateTimeField(auto_now=True)
 
 	def __str__(self):
-		return f"{self.name}"
+		return self.name
 
 
 class Type(models.Model):
@@ -97,7 +97,7 @@ class Type(models.Model):
 	updated_at = models.DateTimeField(auto_now=True)
 
 	def __str__(self):
-		return f"{self.name}"
+		return self.name
 
 
 class Move(models.Model):
@@ -117,7 +117,7 @@ class Move(models.Model):
 	updated_at = models.DateTimeField(auto_now=True)
 
 	def __str__(self):
-		return f"{self.name}"
+		return self.name
 
 
 class Species(models.Model):
@@ -167,7 +167,7 @@ class Pokemon(models.Model):
 	updated_at = models.DateTimeField(auto_now=True)
 
 	def __str__(self):
-		return f"{self.name}"
+		return self.name
 
 	def clean(self):
 		if self.is_legendary and self.is_mythical:
@@ -181,7 +181,7 @@ class Encounter(models.Model):
 	updated_at = models.DateTimeField(auto_now=True)
 
 	def __str__(self):
-		return f"{self.pokemon_id}: {self.area_id}"
+		return f"Pokémon {self.pokemon_id}: {self.area_id}"
 
 
 class PokemonAbility(models.Model):
@@ -195,7 +195,7 @@ class PokemonAbility(models.Model):
 		db_table = "pokemon_abilities"
 
 	def __str__(self):
-		return f"Pokemon {self.pokemon_id}: {self.ability_id}"
+		return f"Pokémon {self.pokemon_id}: {self.ability_id}"
 
 
 class PokemonMove(models.Model):
@@ -208,4 +208,4 @@ class PokemonMove(models.Model):
 		db_table = "pokemon_moves"
 
 	def __str__(self):
-		return f"Pokemon {self.pokemon_id}: {self.move_id}"
+		return f"Pokémon {self.pokemon_id}: {self.move_id}"

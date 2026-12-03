@@ -1,4 +1,4 @@
-import { algoliasearch } from 'https://cdn.jsdelivr.net/npm/algoliasearch@5.65.0/+esm';
+import { algoliasearch } from 'https://cdn.jsdelivr.net/npm/algoliasearch@5.65.1/+esm';
 
 const config = await fetch('/config').then((response) => response.json());
 const input = document.getElementById('search-input');

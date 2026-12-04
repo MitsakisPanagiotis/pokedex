@@ -1,7 +1,7 @@
 {
 	"devDependencies": {
 		"htmlhint": "^1.9.2",
-		"prettier": "^3.10.1",
+		"prettier": "^3.10.2",
 		"prettier-plugin-css-order": "^2.2.0",
 		"prettier-plugin-toml": "^4.1.0"
 	},

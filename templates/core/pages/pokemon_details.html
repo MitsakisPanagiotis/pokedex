@@ -222,8 +222,12 @@
                     {% for ability in abilities %}
                         <li class="text">
                             <details>
-                                <summary>{{ ability.ability.name }} {% if ability.is_hidden %}(Hidden){% endif %}</summary>
-                                <a class="link" href="{% url 'ability_details' ability.ability.slug %}">View details</a>
+                                <summary>
+                                    {{ ability.ability.name }} {% if ability.is_hidden %}(Hidden){% endif %}
+                                </summary>
+                                <a class="link" href="{% url 'ability_details' ability.ability.slug %}">
+                                    View details
+                                </a>
                                 <p>{{ ability.ability.description }}</p>
                             </details>
                         </li>

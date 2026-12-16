@@ -1,4 +1,4 @@
-algoliasearch==4.53.1
+algoliasearch==4.55.0
 Django>=6.1.4,<7.0
 djlint>=1.54.5
 mysqlclient==2.3.2

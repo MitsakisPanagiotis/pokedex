@@ -5,4 +5,4 @@ mysqlclient==2.3.2
 pillow==13.0.0
 python-dotenv==1.2.4
 requests==2.34.2
-ruff>=0.17.6
+ruff>=0.17.7

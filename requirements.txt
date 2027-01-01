@@ -1,6 +1,6 @@
 algoliasearch==4.56.0
 Django>=6.1.4,<7.0
-djlint>=1.54.19
+djlint>=1.55.10
 mysqlclient==2.3.2
 pillow==13.0.0
 python-dotenv==1.2.5
